@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    background:linear-gradient(135deg,#0a0a2e,#1a1a4e 50%,#0f2027);
+    display:flex;justify-content:center;align-items:center;
+    min-height:100vh;font-family:'Press Start 2P',monospace;overflow:hidden;
+}
+
+#game-wrapper{
+    position:relative;border-radius:20px;overflow:hidden;
+    box-shadow:0 0 40px rgba(78,192,202,.3),0 20px 60px rgba(0,0,0,.5);
+    z-index:1;border:3px solid rgba(255,255,255,.1);
+}
+
+canvas{display:block;background:#4ec0ca}
+
+#score-display{
+    position:absolute;top:22px;left:50%;transform:translateX(-50%);
+    font-size:36px;color:#fff;z-index:10;opacity:0;transition:opacity .3s;
+    text-shadow:3px 3px 0 #333,-1px -1px 0 #333,1px -1px 0 #333,-1px 1px 0 #333;
+}
+#score-display.visible{opacity:1}
+
+.overlay{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    justify-content:center;align-items:center;
+    background:rgba(10,10,46,.92);backdrop-filter:blur(16px);
+    z-index:20;transition:opacity .4s;
+}
+.overlay.hidden{opacity:0;pointer-events:none}
+
+.start-content,.gameover-content{
+    display:flex;flex-direction:column;align-items:center;gap:24px;
+    animation:fadeSlideIn .6s ease;
+}
+
+.title-container h1{
+    font-size:26px;
+    background:linear-gradient(135deg,#ffd700,#ff8c00,#ff6347);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;animation:titlePulse 2s ease-in-out infinite;
+}
+.title-bird{font-size:40px;animation:birdFloat 1.5s ease-in-out infinite;margin-top:8px}
+
+@keyframes birdFloat{
+    0%,100%{transform:translateY(0) rotate(-5deg)}
+    50%{transform:translateY(-12px) rotate(5deg)}
+}
+@keyframes titlePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+
+.instruction-card{
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:16px 24px;display:flex;align-items:center;gap:12px;
+}
+.tap-icon{font-size:24px;animation:tapBounce 1.2s ease infinite}
+@keyframes tapBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.instruction-card p{font-size:9px;color:rgba(255,255,255,.7);line-height:1.6}
+
+kbd{
+    background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);
+    border-radius:4px;padding:2px 6px;font-family:'Press Start 2P',monospace;
+    font-size:8px;color:#ffd700;
+}
+.credits{font-size:7px;color:rgba(255,255,255,.3);letter-spacing:2px;text-transform:uppercase}
+
+.overlay h2{
+    font-size:24px;color:#ff6347;text-shadow:2px 2px 0 rgba(0,0,0,.4);
+    animation:shake .5s ease;
+}
+
+.medal-container{
+    width:70px;height:70px;background:rgba(255,255,255,.06);
+    border:2px solid rgba(255,255,255,.1);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    animation:medalPop .6s cubic-bezier(.68,-.55,.27,1.55);
+}
+.medal-container span{font-size:36px}
+
+@keyframes medalPop{0%{transform:scale(0) rotate(-180deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes shake{
+    0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}
+    40%{transform:translateX(8px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}
+}
+
+.score-box{
+    display:flex;align-items:center;gap:24px;
+    background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:18px 32px;
+}
+.score-divider{width:2px;height:40px;background:rgba(255,255,255,.15);border-radius:1px}
+.score-item{text-align:center}
+.score-box label{display:block;font-size:7px;color:rgba(255,255,255,.5);margin-bottom:8px;letter-spacing:3px}
+.score-box span{
+    font-size:28px;background:linear-gradient(135deg,#ffd700,#ff8c00);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+button{
+    font-family:'Press Start 2P',monospace;font-size:13px;
+    padding:16px 40px;border:none;border-radius:50px;cursor:pointer;
+    background:linear-gradient(135deg,#ffd700,#ff8c00);color:#1a1a2e;
+    box-shadow:0 6px 20px rgba(255,140,0,.4);
+    transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden;
+}
+button:hover{transform:scale(1.06) translateY(-2px);box-shadow:0 10px 30px rgba(255,140,0,.5)}
+button:active{transform:scale(.96)}
+
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}

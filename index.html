@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Flappy Bird 🐦</title>
+    <meta name="description" content="A fun customized Flappy Bird game with your face as the bird!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="game-wrapper">
+        <canvas id="gameCanvas" width="400" height="650"></canvas>
+        <div id="score-display"><span id="current-score">0</span></div>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="overlay">
+            <div class="start-content">
+                <div class="title-container">
+                    <h1 id="game-title">Flappy Bird</h1>
+                    <div class="title-bird">🐦</div>
+                </div>
+                <div class="instruction-card">
+                    <div class="tap-icon">👆</div>
+                    <p>Tap or press <kbd>Space</kbd> to fly!</p>
+                </div>
+                <button id="start-btn">🎮 Play</button>
+                <div class="credits">Easy Mode • Have Fun!</div>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="overlay hidden">
+            <div class="gameover-content">
+                <h2 id="gameover-title">Game Over!</h2>
+                <div class="medal-container" id="medal-container">
+                    <span id="medal-emoji">🥉</span>
+                </div>
+                <div class="score-box">
+                    <div class="score-item">
+                        <label>SCORE</label>
+                        <span id="final-score">0</span>
+                    </div>
+                    <div class="score-divider"></div>
+                    <div class="score-item">
+                        <label>BEST</label>
+                        <span id="best-score">0</span>
+                    </div>
+                </div>
+                <button id="restart-btn">🔄 Play Again</button>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+
+</html>
